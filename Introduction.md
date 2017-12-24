@@ -1,8 +1,5 @@
 # PolarSys CHESS
 
-The CHESS methodology was devised and implemented initially in the [CHESS](http://chess-project.org/) project, later extended in the [CONCERTO](http://concerto-project.eu/) project, and now further developed within other projects.
-The toolset, which was formerly known as _"The CHESS Framework"_, is an integrated collection of Eclipse plugins, now forming a subproject of Eclipse PolarSys. Since then, we call it **PolarSys CHESS**. 
-
 [PolarSys CHESS](https://www.polarsys.org/projects/polarsys.chess/) provides a model-driven, component-based, methodology and tool support for the development of high-integrity systems for different domains, with a strong focus on the modeling and analysis of non-functional properties and constraints.
 
 The PolarSys CHESS toolset is composed by: 

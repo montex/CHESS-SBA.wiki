@@ -2,14 +2,15 @@
 
 [PolarSys CHESS](https://www.polarsys.org/projects/polarsys.chess/) provides a model-driven, component-based, methodology and tool support for the development of high-integrity systems for different domains, with a strong focus on the modeling and analysis of non-functional properties and constraints.
 
-The PolarSys CHESS toolset is composed by: i) a custom modeling language based on UML, called CHESS ML; ii) extensions to the Papyrus UML graphical editor; iii) model validators; iv) a set of model transformations enabling the automated execution of different techniques for the analysis of non-functional properties; and v) a set of code generators toward multiple language targets.
+The PolarSys CHESS toolset is composed by: i) a custom modeling language based on UML, called CHESS ML; ii) extensions to the Papyrus UML graphical editor; iii) model validators; iv) a set of model transformations enabling the automated execution of different techniques for the analysis of schedulability and dependability properties; and v) a set of code generators toward multiple language targets. The plugin in this repository falls in category iv) of the above list.
 
 # CHESS-SBA
 
-The CHESS **State-Based Analysis** plugin (**CHESS-SBA**) performs quantitative dependability analysis using a variant of the [Stochastic Petri Nets (SPN)][1] formalism. In practice, this means that the tool computes architecture-level probabilistic dependability measures (e.g., probability of function failure), based on failure rates and propagation behavior of components, and a CHESS ML description of the architecture. 
-It is not possible to run the plugin as a standalone program, but can only be used as part of the [PolarSys CHESS](http://polarsys.org/chess/) framework.
+The CHESS **State-Based Analysis** plugin (**CHESS-SBA**) performs quantitative dependability analysis using a variant of the [Stochastic Petri Nets (SPN)][1] formalism. In practice, this means that the tool computes architecture-level probabilistic dependability measures (e.g., probability of function failure), based on failure rates and propagation behavior of components, and a CHESS ML description of the architecture.
 
-As illustrated below, the plugin receives as input a **CHESS ML** model, extracts the needed information into an **Intermediate Dependability Model (IDM)**, and finally generates the **Stochastic Petri Net** model representing the dependability behavior of the system under analysis.
+It is not possible to run the plugin as a standalone program, but can only be used as part of the [PolarSys CHESS](http://polarsys.org/chess/) framework. With respect to the list above, it falls in category **iv)** (_model transformations enabling the automated execution of different techniques for the analysis of schedulability and dependability properties_).
+
+As illustrated below, the plugin receives as input a **CHESS ML** model, extracts the needed information into an **Intermediate Dependability Model**, and finally generates the **Stochastic Petri Net** model representing the dependability behavior of the system under analysis.
 
 ![CHESS-SBA Transformation Chain](images/transformation-chain.png "CHESS-SBA Transformation Chain")
 

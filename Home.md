@@ -7,5 +7,5 @@ This repository hosts the State-Based Analysis plugin, **CHESS-SBA** for short. 
 
 ***
 
-You may now want to know [how to get started using CHESS-SBA](Getting-Started).
+Let's now understand [how to get started using CHESS-SBA](Getting-Started).
 

@@ -31,3 +31,7 @@ Simply:
 Pease make sure that Java 7 or higher is available on your system.
 
 PolarSys CHESS can also be installed on top of an existing Eclipse installation, using the CHESS update site. Although this method is _not recommended_, instructions can be found [here](https://www.polarsys.org/chess/start.html).
+
+***
+
+Now that you have installed the tool, move on to [understand the CHESS philosophy](The-CHESS-Philosophy.md).

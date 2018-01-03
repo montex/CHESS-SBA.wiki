@@ -2,7 +2,7 @@
 
 [PolarSys CHESS](https://www.polarsys.org/projects/polarsys.chess/) provides a model-driven, component-based, methodology and tool support for the development of high-integrity systems for different domains, with a strong focus on the modeling and analysis of non-functional properties and constraints.
 
-The PolarSys CHESS toolset is composed by: i) a custom modeling language based on UML, called CHESS ML; ii) extensions to the Papyrus UML graphical editor; iii) model validators; iv) a set of model transformations enabling the automated execution of different techniques for the analysis of schedulability and dependability properties; and v) a set of code generators toward multiple language targets. The plugin in this repository falls in category iv) of the above list.
+The PolarSys CHESS toolset is composed by: i) a custom modeling language based on UML, called CHESS ML; ii) extensions to the Papyrus UML graphical editor; iii) model validators; iv) a set of model transformations enabling the automated execution of different techniques for the analysis of schedulability and dependability properties; and v) a set of code generators toward multiple language targets. 
 
 # CHESS-SBA
 

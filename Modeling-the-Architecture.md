@@ -1,4 +1,4 @@
-# Architecture Modeling
+# Approach
 
 PolarSys CHESS supports the modeling of the architecture at system, software, and hardware levels.
 This is done using:

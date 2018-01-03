@@ -39,5 +39,5 @@ The purpose of each view will be detailed later when describing [the CHESS-SBA w
 
 ***
 
-You can now proceed to learn [how the system is modeled using CHESS ML](Modeling-the-Functional-Architecture).
+You can now proceed to learn [how the system is modeled using CHESS ML](Modeling-the-Architecture).
 

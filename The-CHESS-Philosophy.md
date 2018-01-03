@@ -37,13 +37,7 @@ Currently, the following views are available in PolarSys CHESS. We highlight in 
 
 The purpose of each view will be detailed later when describing [the CHESS-SBA workflow](CHESS-SBA-Workflow.md).
 
-# Architecture Modeling
+***
 
-## System Architecture
+You can now proceed to learn [how the system is modeled using CHESS ML](Modeling-the-Functional-Architecture).
 
-## Software Architecture
-
-## Hardware Architecture
-
-
-# Instances Tree Generation

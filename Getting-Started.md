@@ -34,4 +34,4 @@ PolarSys CHESS can also be installed on top of an existing Eclipse installation,
 
 ***
 
-Now that you have installed the tool, move on to [understand the CHESS philosophy](The-CHESS-Philosophy.md).
+Now that you have installed the tool, move on to [understand the CHESS philosophy](The-CHESS-Philosophy).

@@ -11,7 +11,7 @@ Here we detail the minimal steps to model each of the three architectures. Real-
 
 # System Architecture
 
-The first step consists in creating a new `Block Definition Diagram` in the System View, which will hold the definition of all blocks of the system architecture. In fact, system-level "components" are modeled using SysML `«Block»` elements. Add all the needed block in the diagram. Consider that the same block can be instantiated multiple times, therefore there is no need to create multiple copies of identical blocks.
+The first step consists in creating a new `Block Definition Diagram` in the **System View**, which will hold the definition of all the blocks of the system architecture. In fact, system-level "components" are modeled using SysML `«Block»` elements. Add all the needed block in the diagram. Consider that the same block can be instantiated multiple times, therefore there is no need to create multiple copies of identical blocks.
 
 Blocks can have _ports_, which are modeled using the `«FlowPort»` construct. 
 A `«FlowPort»` is an interaction point through which input and/or output of items such as data, material, or energy may flow. The `direction` property of a `«FlowPort»` can be `in`, `out`, or `inout`, depending on the direction in which data/material/energy flow between elements.
@@ -27,7 +27,7 @@ In this simple example, _GasSensor_, _ManualGasDetection_, and _GasDetectionFunc
 
 # Software Architecture
 
-In general, the modeling of the software architecture follows a similar approach: UML Class Diagrams to model the set of available components, and UML Composite Structure Diagrams to model the internal sturcture of composite components. However, the CHESS methodology prescribes a stricter process for the definition of the software architecture, which is detailed in the [CHESS Toolset User Guide](https://www.polarsys.org/chess/publis/CHESSToolset_UserGuide.pdf). We summarize such process in the following.
+In general, the modeling of the software architecture follows a similar approach: UML Class Diagrams to model the set of available components, and UML Composite Structure Diagrams to model the internal sturcture of composite components. However, the CHESS methodology prescribes a stricter process for the definition of the software architecture, which is detailed in the [CHESS Toolset User Guide](https://www.polarsys.org/chess/publis/CHESSToolset_UserGuide.pdf). We summarize such process in the following. We recall that this process is performed in the **Functional View**.
 
 ## Interfaces
 
@@ -47,7 +47,7 @@ In this example, we also set the `type` of the port to the corresponding interfa
 ![Component type ports](images/sw-example-csd-simple.png "Component type ports")
 ![Specification of provided and required interfaces](images/sw-example-csd-provided-marte.png "Specification of provided and required interfaces")
 
-Following the specification of provided and required interfaces in the `Marte` tab, the tool _automatically_ creates the corresponding `Dependency` and `Realization` relations between the component type and the involved interfaces.
+Following the specification of provided and required interfaces in the `Marte` tab, the tool _automatically_ creates the corresponding `Dependency` and `Realization` relations between the component type and the involved interfaces, as well as the operations that the component need to implement.
 Such relations can be dragged onto the Class Diagram to visualize them. 
 
 ![Component types and their dependencies](images/sw-example-ctypes-dependencies.png "Component types and their dependencies")
@@ -75,4 +75,22 @@ The same approach is used when defining the internal sturcture of a composite co
 
 # Hardware Architecture
 
+The modeling of the hardware architecture is similar to the [modeling of the system architecture](#system-architecture), with the main differences of being performed in the Deployment View, and with UML constructs.
+
+The first step consists in creating a new `Class Diagram` in the **Deployment View**, which will hold the definition of all the components of the hardware architecture. Hardware components are modeled as proper UML `«Component»` elements. Also in this case, consider that the same component can be instantiated multiple times.
+Also hardware components can have ports, which are modeled using the `«FlowPort»` construct from MARTE. As in the system view, a `«FlowPort»` is an interaction point through which input and/or output of items such as data, material, or energy may flow. The `direction` property of a `«FlowPort»` can be `in`, `out`, or `inout`, depending on the direction in which data/material/energy flow between elements.
+
+Ports at the hardware level do not need to have an explicit interface associated to them (the same applies to system-level modeling). Also, the notion of component implementation do not apply. Therefore, the modeling is simpler with respect to the software architecture.
+
+![Block Definition Diagram](images/sys-example-bdd.png "Block Definition Diagram")
+
+Then, after having defined which are the block that take part in the architecture, and which are their interaction points, the second step is to detail the internal structure of composite components, that is, how the components are arranged.
+
+To do this, create an `Internal Block Diagram` for each block that you wish to detail, and add _instances_ of the previously defined bloks as _parts_ of the composite element.
+In this simple example, _GasSensor_, _ManualGasDetection_, and _GasDetectionFunction_ are parts of the _GasDetectionSystem_ element.
+
+![Internal Block Diagram](images/sys-example-ibd.png "Internal Block Diagram")
+
 # Generation of Instances
+
+# Allocation

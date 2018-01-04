@@ -20,7 +20,7 @@ A `«FlowPort»` is an interaction point through which input and/or output of it
 
 Then, after having defined which are the block that take part in the architecture, and which are their interaction points, the second step is to detail the internal structure of composite components, that is, how the components are arranged.
 
-To do this, create an `Internal Block Diagram` for each block that you wish to detail, and add _instances_ of the previously defined bloks as _parts_ of the composite element.
+To do this, create an `Internal Block Diagram` for each block that you wish to detail, and add _instances_ of the previously defined blocks as _parts_ of the composite element.
 In this simple example, _GasSensor_, _ManualGasDetection_, and _GasDetectionFunction_ are parts of the _GasDetectionSystem_ element.
 
 ![System Architecture - Internal Block Diagram](images/sys-example-ibd.png "System Architecture - Internal Block Diagram")
@@ -78,19 +78,22 @@ The same approach is used when defining the internal sturcture of a composite co
 The modeling of the hardware architecture is similar to the [modeling of the system architecture](#system-architecture), with the main differences of being performed in the Deployment View, and with UML constructs.
 
 The first step consists in creating a new `Class Diagram` in the **Deployment View**, which will hold the definition of all the components of the hardware architecture. Hardware components are modeled as proper UML `«Component»` elements. Also in this case, consider that the same component can be instantiated multiple times.
-Also hardware components can have ports, which are modeled using the `«FlowPort»` construct from MARTE. As in the system view, a `«FlowPort»` is an interaction point through which input and/or output of items such as data, material, or energy may flow. The `direction` property of a `«FlowPort»` can be `in`, `out`, or `inout`, depending on the direction in which data/material/energy flow between elements.
+Also hardware components can have ports, which are modeled using the `«FlowPort»` construct from MARTE. At the hardware level, a `«FlowPort»` models data flow-oriented communication between components, where messages that flow across ports represent data items.
+The `direction` property of a `«FlowPort»` can be `in`, `out`, or `inout`, depending on the direction in which data flows between elements.
 
 Ports at the hardware level do not need to have an explicit interface associated to them (the same applies to system-level modeling). Also, the notion of component implementation do not apply. Therefore, the modeling is simpler with respect to the software architecture.
 
 ![Hardware Architecture - Class Diagram](images/hw-example-cd.png "Hardware Architecture - Class Diagram")
 
-Then, after having defined which are the block that take part in the architecture, and which are their interaction points, the second step is to detail the internal structure of composite components, that is, how the components are arranged.
-
-To do this, create an `Internal Block Diagram` for each block that you wish to detail, and add _instances_ of the previously defined bloks as _parts_ of the composite element.
-In this simple example, _GasSensor_, _ManualGasDetection_, and _GasDetectionFunction_ are parts of the _GasDetectionSystem_ element.
+Then, after having defined which are the block that take part in the architecture, the second step is to detail the internal structure of composite components, that is, how the components are arranged and connected.
+To do this, create a `Composite Structure Diagram` for each component that you wish to detail, and add _instances_ of the previously defined components as _parts_ of the composite element. 
 
 ![Hardware Architecture - Composite Structure Diagram](images/hw-example-csd.png "Hardware Architecture - Composite Structure Diagram")
 
+When modeling the hardware or the system architecture, ports can be defined either during the specification of components (`Class Diagram` or `Block Definition Diagram`), or during their instantiation as parts of a composite (`Composite Structure Diagram` or `Internal Block Diagram`). The two approaches are equivalent, and the resulting models are identical in terms of structure.
+
 # Generation of Instances
+
+You may have noticed that 
 
 # Allocation

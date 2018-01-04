@@ -9,28 +9,55 @@ You don't need to define all the three architectures in order to execute CHESS-S
 
 Here we detail the minimal steps to model each of the three architectures. Real-life architectures can be more complex and organized in multiple hierarchical diagrams. Further examples can be found in the [examples section](Examples).
 
-## System Architecture
+# System Architecture
 
 The first step consists in creating a new `Block Definition Diagram` in the System View, which will hold the definition of all blocks of the system architecture. In fact, system-level "components" are modeled using SysML `«Block»` elements. Add all the needed block in the diagram. Consider that the same block can be instantiated multiple times, therefore there is no need to create multiple copies of identical blocks.
 
 Blocks can have _ports_, which are modeled using the `«FlowPort»` construct. 
 A `«FlowPort»` is an interaction point through which input and/or output of items such as data, material, or energy may flow. The `direction` property of a `«FlowPort»` can be `in`, `out`, or `inout`, depending on the direction in which data/material/energy flow between elements.
 
-> **Note:** Only blocks that have at least one port are considered in CHESS-SBA.
-
-![Block Definition Diagram](images/system-example-bdd.png "Block Definition Diagram")
+![Block Definition Diagram](images/sys-example-bdd.png "Block Definition Diagram")
 
 Then, after having defined which are the block that take part in the architecture, and which are their interaction points, the second step is to detail the internal structure of composite components, that is, how the components are arranged.
 
 To do this, create an `Internal Block Diagram` for each block that you wish to detail, and add _instances_ of the previously defined bloks as _parts_ of the composite element.
 In this simple example, _GasSensor_, _ManualGasDetection_, and _GasDetectionFunction_ are parts of the _GasDetectionSystem_ element.
 
-> **Note:** In order for CHESS-SBA to correctly infer propagation paths, it is imporant that ports of the containing element are correctly delegated to its subcomponents.
+![Internal Block Diagram](images/sys-example-ibd.png "Internal Block Diagram")
 
-![Internal Block Diagram](images/system-example-ibd.png "Internal Block Diagram")
+# Software Architecture
 
-## Software Architecture
+In general, the modeling of the software architecture follows a similar approach: UML Class Diagrams to model the set of available components, and UML Composite Structure Diagrams to model the internal sturcture of composite components. However, the CHESS methodology prescribes a stricter process for the definition of the software architecture, which is detailed in the [CHESS Toolset User Guide](https://www.polarsys.org/chess/publis/CHESSToolset_UserGuide.pdf). We summarize such process in the following.
 
-## Hardware Architecture
+## Interfaces
+
+Interfaces of software components need to be defined first. This is done using a `Class Diagram`. Components will be allowed to communicate using such interfaces only.
+
+![Interfaces](images/sw-example-interfaces.png "Interfaces")
+
+## Component Types
+
+Then, _component types_ should be defined. A component type defines the provided and required interfaces of a component, but not its actual implementation. Component types are added in the `Class Diagram` using the ad-hoc element in the CHESS palette, which creates a UML `«Component»` with the `«ComponentType»` stereotype.
+
+![Component types](images/sw-example-ctypes.png "Component types")
+
+After adding component types to the model, it is necessary to actually define which interfaces they provide/require. This is done by creating a new `Composite Structure Diagram` for each of them, where ports (`«ClientServerPort»` elements) can be added to the component type. By selecting a newly created port, a `Marte` tab appears in the properties page, where the provided or required interfaces can be selected, among those present in the model.
+In this example, we also set the `type` of the port to the corresponding interfaces. This however is not required and was done only for the cosmetic effect of visualizing the interface alongside the port.
+
+![Component type ports](images/sw-example-csd-simple.png "Component type ports")
+![Specification of provided and required interfaces](images/sw-example-csd-provided-marte.png "Specification of provided and required interfaces")
+
+Following the specification of provided and required interfaces in the `Marte` tab, the tool _automatically_ creates the corresponding `Dependency` and `Realization` relations between the component type and the involved interfaces.
+Such relations can be dragged onto the Class Diagram to visualize them. 
+
+![Component types and their dependencies](images/sw-example-ctypes-dependencies.png "Component types and their dependencies")
+
+## Component Implementations
+
+The software elements that can be actually instantiated in the software architecture are _component implementations_. Component implementations need to be defined in a Class Diagram, still using the specific button in the CHESS palette. The button creates a UML `«Component»` with the `«ComponentImplementation»` stereotype. Each component implementation must reference its type, that is, it must have a `Dependency` relation with a `«ComponentType»`. Based on these relations, the operations that the component must implement are automatically derived.
+
+![Component implementations](images/sw-example-cimpl.png "Component implementations")
+
+# Hardware Architecture
 
 # Generation of Instances

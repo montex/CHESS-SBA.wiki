@@ -58,6 +58,21 @@ The software elements that can be actually instantiated in the software architec
 
 ![Component implementations](images/sw-example-cimpl.png "Component implementations")
 
+## Composites
+
+A component can be implemented as an aggregation of sub-components. That is, a `«ComponentImplementation»` can be a composite element. In this case its `parts` are specified using a `Composite Structure Diagram`. Note that specifing the internal structure **is allowed for component implementations only**. Component types only define provided and required interfaces, and do not provide details on the internal implementation.
+
+Even when no composite component implementation exists, we need to define how the top-level components are connected together.
+For this purpose, a fictional UML `Component` (in our case _SwSystem_) is added to the Class Diagram, to represent the entire software system.
+
+![Final Class Diagram](images/sw-example-swsystem.png "Final Class Diagram")
+
+_Instances_ of the defined component implementations, modeled as UML `Part` elements, form its internal structure. The associated `Composite Structure Diagram` defines the
+how component instances are connected together.
+The same approach is used when defining the internal sturcture of a composite component implentation.
+
+![SwSystem internal structure](images/sw-example-swsystem-csd.png "SwSystem internal structure")
+
 # Hardware Architecture
 
 # Generation of Instances

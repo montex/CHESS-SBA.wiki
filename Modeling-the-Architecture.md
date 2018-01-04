@@ -16,14 +16,14 @@ The first step consists in creating a new `Block Definition Diagram` in the **Sy
 Blocks can have _ports_, which are modeled using the `«FlowPort»` construct. 
 A `«FlowPort»` is an interaction point through which input and/or output of items such as data, material, or energy may flow. The `direction` property of a `«FlowPort»` can be `in`, `out`, or `inout`, depending on the direction in which data/material/energy flow between elements.
 
-![Block Definition Diagram](images/sys-example-bdd.png "Block Definition Diagram")
+![System Architecture - Block Definition Diagram](images/sys-example-bdd.png "System Architecture - Block Definition Diagram")
 
 Then, after having defined which are the block that take part in the architecture, and which are their interaction points, the second step is to detail the internal structure of composite components, that is, how the components are arranged.
 
 To do this, create an `Internal Block Diagram` for each block that you wish to detail, and add _instances_ of the previously defined bloks as _parts_ of the composite element.
 In this simple example, _GasSensor_, _ManualGasDetection_, and _GasDetectionFunction_ are parts of the _GasDetectionSystem_ element.
 
-![Internal Block Diagram](images/sys-example-ibd.png "Internal Block Diagram")
+![System Architecture - Internal Block Diagram](images/sys-example-ibd.png "System Architecture - Internal Block Diagram")
 
 # Software Architecture
 
@@ -65,7 +65,7 @@ A component can be implemented as an aggregation of sub-components. That is, a `
 Even when no composite component implementation exists, we need to define how the top-level components are connected together.
 For this purpose, a fictional UML `Component` (in our case _SwSystem_) is added to the Class Diagram, to represent the entire software system.
 
-![Final Class Diagram](images/sw-example-swsystem.png "Final Class Diagram")
+![Software Architecture - Final Class Diagram](images/sw-example-swsystem.png "Software Architecture - Final Class Diagram")
 
 _Instances_ of the defined component implementations, modeled as UML `Part` elements, form its internal structure. The associated `Composite Structure Diagram` defines the
 how component instances are connected together.
@@ -82,14 +82,14 @@ Also hardware components can have ports, which are modeled using the `«FlowPort
 
 Ports at the hardware level do not need to have an explicit interface associated to them (the same applies to system-level modeling). Also, the notion of component implementation do not apply. Therefore, the modeling is simpler with respect to the software architecture.
 
-![Block Definition Diagram](images/sys-example-bdd.png "Block Definition Diagram")
+![Hardware Architecture - Class Diagram](images/hw-example-cd.png "Hardware Architecture - Class Diagram")
 
 Then, after having defined which are the block that take part in the architecture, and which are their interaction points, the second step is to detail the internal structure of composite components, that is, how the components are arranged.
 
 To do this, create an `Internal Block Diagram` for each block that you wish to detail, and add _instances_ of the previously defined bloks as _parts_ of the composite element.
 In this simple example, _GasSensor_, _ManualGasDetection_, and _GasDetectionFunction_ are parts of the _GasDetectionSystem_ element.
 
-![Internal Block Diagram](images/sys-example-ibd.png "Internal Block Diagram")
+![Hardware Architecture - Composite Structure Diagram](images/hw-example-csd.png "Hardware Architecture - Composite Structure Diagram")
 
 # Generation of Instances
 

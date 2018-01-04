@@ -94,6 +94,26 @@ When modeling the hardware or the system architecture, ports can be defined eith
 
 # Generation of Instances
 
-You may have noticed that 
+You may have noticed that `Composite Structure Diagrams` only supports the specification of one level of composition.
+That is, it is not possible to model, in the same diagram, a situation for which component `A` is a composition of `B` and `C` and, in turn, `C` is a composition of `D` and `E`.
+
+To model this with the available UML diagrams, one would need to create two separate `Composite Structure Diagrams`, one in which `A` is modeled as a composition of `B` and `C`, and another in which `C` is modeled as a composition of `D` and `E`. The same applies to SysML `Internal Block Diagrams`.
+
+The PolarSys CHESS framework contains a feature to **automatically generate the complete tree of instances** from a set of `Composite Structure Diagrams` or `Internal Block Diagrams`. This feature is called _Build Instances_ and it is available for `«Component»` and `«Block»` elements that have been assigned the `«CHGaResourcePlatform»` stereotype from CHESS ML.
+Typically, the top-level elements of the system, software, and hardware architectures are assigned the `«CHGaResourcePlatform»` stereotype.
+
+The feature is activated by right-clicking on the element in the model explorer, selecting _CHESS_, and then _Build Instances_.
+
+![CHESS Build Instances](images/buildinstances-swsystem.png "CHESS Build Instances")
+
+The tool generates, in the same model, a new UML `Package`, containing the tree of instances having the element with the `«CHGaResourcePlatform»` stereotype as root.
+The package is composed of `InstanceSpecification` elements, obtained by the specification of composites given in `Composite Structure Diagrams` (or `Internal Block Diagrams`).
+Note that instances are generated for components/blocks, as well as for connectors that connect them. The result of applying _Build Instances_ to the _SwSystem_ component previously defined is shown in the image below.
+
+![Result of applying Build Instances on the SwSystem component](images/buildinstances-swsystem-package.png "Result of applying Build Instances on the SwSystem component")
+
+This facility has several advantages. It allows the user to verify that the intended structure of the system/software/hardware architecture is correct; it permits to differentiate between component-level and instance-level properties, and simplifies the application of transformation algorithms.
+Besides that, running the _Build Instances_ command is a **pre-requisite for running CHESS-SBA**, as well as other analysis techniques.
+Further details will be provided when [detailing the CHESS-SBA workflow](CHESS-SBA-Workflow). Running the command multiple times simply overwrite what has been generated previously.
 
 # Allocation

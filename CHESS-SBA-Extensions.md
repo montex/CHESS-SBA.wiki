@@ -178,7 +178,9 @@ The `«Propagation»` stereotype applies to all the elements that are considered
 |`prob` _(optional)_|Probability that propagation actually occurs. Default value is `1.0`.|
 |`propDelay` _(optional)_|Delay after which propagation will occur, specified as a [probability distribution](#probability-distributions). Default value is `deterministic(0)`, i.e., immediate propagation.|
 
-# Modeling Redundancy
+# Redundancy
+
+!["Modeling a RAID-1 array with CHESS ML"](images/stereotypes/raid-array.png "Modeling a RAID-1 array with CHESS ML")
 
 # Maintenance
 

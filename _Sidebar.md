@@ -2,3 +2,4 @@
 1. [Getting Started](Getting-Started)  
 1. [The CHESS Philosophy](The-CHESS-Philosophy)  
 1. [Modeling the Architecture](Modeling-the-Architecture)
+1. [CHESS-SBA Extensions](CHESS-SBA-Extensions)

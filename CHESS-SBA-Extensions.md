@@ -161,6 +161,23 @@ The `«Failure»` stereotype is applied to UML `Transition` elements of the erro
 
 # Propagation Paths
 
+Propagation paths are automatically derived by the transformation algorithm, based on the structure of the defined architecture. Propagation may occur: i) between component/block instances connected throught ports, or ii) from hardware to software in case of allocation relations. Propagations are resolved _globally_, that is, connectors are followed until  reaching an atomic component instance. This means the algorithm is able to extract propagation information from complex  hierarchical CHESS ML models.
+
+By, default, it is assumed that _immediate_ and _deterministic_ propagation will occur through these paths.
+However, different behaviour may be specified using the «Propagation» stereotype.
+
+## «Propagation»
+
+The `«Propagation»` stereotype applies to all the elements that are considered propagation paths, i.e., UML `Connector`, SysML `Connector` and UML `Comment` with the `«Assign»` stereotype. This stereotype has two attributes to specify the delay and probability of propagation.
+
+![«Propagation» applied to a Connector](images/stereotypes/propagation-connector.png "«Propagation» applied to a Connector")
+![«Propagation» applied to an «Assign» Comment](images/stereotypes/propagation-assign.png "«Propagation» applied on a «Assign» Comment")
+
+|Attribute|Description|
+|---|---|
+|`prob` _(optional)_|Probability that propagation actually occurs. Default value is `1.0`.|
+|`propDelay` _(optional)_|Delay after which propagation will occur, specified as a [probability distribution](#probability-distributions). Default value is `deterministic(0)`, i.e., immediate propagation.|
+
 # Modeling Redundancy
 
 # Maintenance

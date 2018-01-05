@@ -53,6 +53,112 @@ are based on the following set of assumptions:
 
 # Components
 
+Three ways are available to the modeler for adding dependability information to a given component of the system:
+1. `«SimpleStochasticBehavior»`
+2. `«FLABehavior»`
+3. `«ErrorModelBehavior»`
+
+Note that stereotypes 1 and 2 can co-exist on the same component/block. Other combinations (e.g., 1-3 or 2-3) are not allowed.
+
+## «SimpleStochasticBehavior»
+
+The `«SimpleStochasticBehavior»` stereotype is the simplest way to add dependability information to a component/block.
+When using this stereotype we assume that the component can be affected by only one kind of internal fault, which immediately causes the component to fail.
+Possibly, the failure can manifest itself with different failure modes with a certain probability.
+
+![«SimpleStochasticBehavior» example](images/stereotypes/simplestochasticbehavior.png "«SimpleStochasticBehavior» example")
+
+|Attribute|Description|
+|---|---|
+|`failureOccurrence`|Specifies the time to the occurrence of a failure in the component. This is specified as a [probability distribution](#probability-distributions).|
+|`failureModesDistribution` _(optional)_|Specifies the possible failure modes of the component, and their relative probabilities. This attribute accepts expressions in the grammar below.|
+|`repairDelay` _(optional)_|Specifies the time needed to repair the component, as a [probability distribution](#probability-distributions).
+
+Grammar for the `failureModesDistribution` attribute:
+```
+<FMD> ::= <D> | <PD> | <PD>; <PD>
+<PD> ::= <PORT> <D>
+<D> ::= { <FP> }
+<FP> ::= <F> : <P> | <F> : <P>, <FP>
+	<F> is a failure mode, <P> is a probability value,
+	<PORT> is a port of the component
+```
+
+## «FLABehavior»
+
+The `«FLABehavior»` stereotype allow failure behavior of components to be specified in terms of failure logic specification. 
+That is, it specifies how components propagate and/or transform failure modes experienced at their input
+This stereotype is primarily used for the CHESS-FLA analysis, but can be processed by CHESS-SBA as well. Actually, it is a convenient way to specify propagation behavior of components and redundancy.
+
+![«FLABehavior» example](images/stereotypes/flabehavior.png "«FLABehavior» example")
+
+|Attribute|Description|
+|---|---|
+|`fptc`|FPTC expression|
+
+## «ErrorModelBehavior»
+
+The `«ErrorModelBehavior»` stereotype allows the provision of more details on faults, errors, and failure modes of system/software/hardware elements.
+Such details are specified using a particular kind of `StateMachine`, called _Error Model_, which is [described below](#error-model). The purpose of this stereotype is to link the component/block to the error model state machine.
+
+![«ErrorModelBehavior» example](images/stereotypes/errormodelbehavior.png "«ErrorModelBehavior» example")
+
+|Attribute|Description|
+|---|---|
+|`errorModel`|Reference to a UML `StateMachine` with the `«ErrorModel»` stereotype, which specifies the detailed dependability behavior of the component.|
+
+# Error Model
+
+The _CHESS Error Model_ is a particular kind of `StateMachine` diagram containing information on fault/error propagation inside a given component/block. Such `StateMachine` is stereotyped with the `«ErrorModel»` stereotype.
+
+## «ErrorModel»
+
+The `«ErrorModel»` stereotype has the purpose of identifying a `StateMachine` as a _CHESS Error Model_. As such, it doesn't have any attributes.
+
+![«ErrorModel» example](images/stereotypes/errormodel.png "«ErrorModel» example")
+
+Like ordinary `StateMachines`, an error model must have an `initial` `Pseudostate`. In this context, it represents the intial, "healthy" state of the component.
+
+## «ErrorState»
+
+The `«ErrorState»` stereotype is applied to UML `State` elements of the error model, to identify erroneous states of the component.
+
+![«ErrorState» example](images/stereotypes/errorstate.png "«ErrorState» example")
+
+## «InternalFault»
+
+The `«InternalFault»` stereotype is applied to UML `Transition` elements of the error model. It represents the possible occurrence of an internal fault inside the component.
+The transition connects to `State` of the error model. When the fault occurs, the component moves to the destination state of the transition, typically a `«ErrorState»`. 
+
+![«InternalFault» example](images/stereotypes/internalfault.png "«InternalFault» example")
+
+|Attribute|Description|
+|---|---|
+|`occurrence`|The time to the occurrence of the fault in the component. This is specified as a [probability distribution](#probability-distributions).|
+
+## «InternalPropagation»
+
+The `«InternalPropagation»` stereotype is applied to UML `Transition` elements of the error model. It represents an internal error propagation occuring in the component, which may trigger a state transition.
+Propagation may occur after a certain amount of time, or as a consequence of incoming external faults. When the propagation occurs, the component moves to the destination state of the transition.
+
+![«InternalPropagation» example](images/stereotypes/internalpropagation.png "«InternalPropagation» example")
+
+|Attribute|Description|
+|---|---|
+|`delay`|The time after which propagation occurs. This is specified as a [probability distribution](#probability-distributions). The case of immediate propagation (e.g., in response to incoming external faults) is modeled with `deterministic(0)`.|
+|`externalFaults` _(optional)_|This attribute is a boolean expression on the occurrence of external faults on input ports of the component, and acts as a guard. That is, the propagation is triggered only when the specified faults occur. If left empty, the transition has no guard.|
+|`weight` _(optional)_|It may happen that two or more `«InternalPropagation»` transitions are enabled at the same time. The `weight` attribute assigns a relative probability of occurrence to the transition, to solve possible non-determinism. If left empty, the default value `1.0` is used.|
+
+## «Failure»
+
+The `«Failure»` stereotype is applied to UML `Transition` elements of the error model. It represent the occurrence of a failure of the component, with propagation of errors to its external interfaces (ports). When the transition occur it may cause the component to move to another state, but most often the source and target state of `«Failure»` transitions is the same `State`.
+
+![«Failure» example](images/stereotypes/failure.png "«Failure» example")
+
+|Attribute|Description|
+|---|---|
+|`mode`|The failure modes that the component exhibits when this transition occurs. More than one failure mode can be specified for the same transition.|
+
 # Propagation Paths
 
 # Modeling Redundancy

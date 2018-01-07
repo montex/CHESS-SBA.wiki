@@ -182,6 +182,54 @@ The `«Propagation»` stereotype applies to all the elements that are considered
 
 ## Maintenance
 
+When the `«SimpleStochasticBehavior»` stereotype is used, maintenance information can be attached using the `repairDelay` attribute, which specifies the (probabilistic) delay after which the component is restored to its original healthy state. While such simple specification of repairs is useful, it is not powerful enough to specify advanced maintenance strategies. 
+CHESS-SBA provides an additional mechanism to model detailed maintenance strategies. The approach is based on the concept of _activity_: a maintenance strategy is a collection of
+activities that are performed when certain conditions hold.
+
+Modeling maintenance in this way is also useful for components with the `«ErroModelBehavior` or `«FLABehavior»` stereotypes, which do not provide any information on repairs by themself. Maintenance activities can be modeled in the **Dependability Analysis View** only.
+
+### `«Repair»`
+
+The only maintenance stereotype that is currently supported by transformations is `«Repair»`. It represents a maintenance activity that makes a component instance return to its original healthy state.
+Depending on the kind of component, it be used to model different maintenance operations. For example, a `«Repair»` or a hardware component instance may involve its replacement with a new instance, while for a software component it may simply represent its restart. Furthermore, it can represent both _preventive_ and _corrective_ maintenance, based on the expression specified in the `when` attribute.
+
+![«Repair» example](images/stereotypes/repair.png "«Repair» example")
+
+|Attribute|Description|
+|---|---|
+|`targets`|The component/block instances that are repaired by the activity. Multiple component/block instances can be specified.||
+|`when`|The policy for the execution of the activity, specified using a custom grammar, defined below.|
+|`duration` _(optional)_|The time required to perform the activity, specified as a [probability distribution](#probability-distributions).|
+|`probSuccess` _(optional)_|The probability that the activity is successful and the component instances are actually repaired.|
+
+Grammar for the `when` attribute:
+```
+<S> ::= <T> [<EX>] | <T> [<EX>] {<L>}
+<T> ::= Immediately | AtTime(<realnumber>) | Periodic(<realnumber>)
+<EX> ::= (<EX> and <EX>) | (<EX> or <EX>) | not <EX> | true | <FD>
+<FD> := Failed(<FailureMode>) | Detected(<Error>)
+<L> := Before(<RealNumber>) | After(<RealNumber>) | 
+       Interval(<RealNumber>,<RealNumber>)
+```
+
+Expressions of such grammar are constituted of three parts:
+i) the scheduling of the activity (`<T>` rule); 
+ii) a condition on the system's state that must hold in order for the activity to be executed (`<EX> rule); and
+iii) an _optional_ condition that restrict the execution of the activity only in a predefined interval of time (`<L>` rule).
+
+The semantic of the symbols in the gramamr is the following:
+
+|Symbol|Semantic|
+|---|---|
+|`Immediately`|The activity is executed immediately as soon as the conditions specified by `<EX>` hold.|
+|`AtTime(<RealNumber>)`|The activity is executed at the instant of time specified by the <RealNumber> element.|
+|`Periodic(<Distribution>)`|The activity is executed periodically, at intervals of time following the probability distribution that is specified as parameter. The period is counted from the beginning of an activity execution and the beginning of the subsequent one. If the activity duration is greater than this interval of time, the activity is executed immediately as soon as the previous execution completes.|
+|`Failed(<FailureMode>)`|Predicate on the state of a component. This predicate is true if the component has failed with the failure mode specified `<FailureMode>`.|
+|`Detected(<ErrorState>)`|Predicate on the state of a component. This predicate is true if the state `<ErrorState>` has been detected by error detection mechanisms.|
+|`Before(<RealNumber>)`|The activity can be executed only before the instant of time specified by `<RealNumber>`.|
+|`After(<RealNumber>)`|The activity can be executed only after the instant of time specified by <RealNumber>.|
+|`Interval(<RealNumber>,<RealNumber>)`|The activity can be executed only in the interval of time identified by the two `<RealNumber>` values. The boundaries are included in the interval.|
+
 ## Metrics
 
 # Modeling Redundancy

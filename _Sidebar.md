@@ -4,6 +4,7 @@
 1. [Modeling the Architecture](Modeling-the-Architecture)
 1. [CHESS-SBA Extensions](CHESS-SBA-Extensions)
 1. [Running the Analysis](Running-the-Analysis)
+1. [Plugin Configuration](Plugin-Configuration)
 
 - [Documents](Documents)
 ***

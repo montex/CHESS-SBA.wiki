@@ -32,28 +32,11 @@ For several reasons, including licensing issues, we do not release the simulator
 # Parametric Execution
 
 
-# Plugin Configuration
 
-CHESS-SBA has a set of configuration parameters, which can be set from a property page under the CHESS group. To access it select **Window / Preferences / CHESS / StateBased Preferences** from the menu.
 
-## DEEM Server
 
-One of the main parameters for the analysis execution is the location of the DEEM Simulator server.
 
-|Parameter|Default|Description|
-|---|---|---|
-|DEEM Server Host|`rclserver.dsi.unifi.it`|Address of the DEEM Server.|
-|DEEM Server Port|`5903`|Port on which the DEEM Simulator server is listening.|
-|Connection Timeout|`60`|Timeout for the connection to the DEEM Server, specified in seconds.|
 
-## Simulator Configuration
 
-The DEEM Simulator can be tuned to improve the accuracy of its results or to speedup the evaluation of a particularly complex model. This is done by altering the _stopping conditions_ of the simulation, that is, the conditions under which the simulator will consider the computed metrics good enough.
 
-|Parameter|Default|Description|
-|---|---|---|
-|Minimum Batches|`1000`|Minimum number of measure samples that the simulator will collect.|
-|Maximum Batches|`1000000`|Maximum number of measure samples that the simulator will collect.|
-
-## Parametric Execution
 

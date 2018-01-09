@@ -31,12 +31,30 @@ For several reasons, including licensing issues, we do not release the simulator
 
 # Parametric Execution
 
+CHESS-SBA supports the parameterization of models, that is, using external parameters for attributes instead of adding them directly in the CHESS ML model. Actual values of parameters are set at run-time, when the analysis is triggered. This feature potentially allows for the analysis to be fed from external sources, e.g., database, sensors, etc. At the moment, only reading parameter values from a textfile is supported.
 
+In the CHESS ML model parameters are specified using a dollar sign, e.g., `$FaultOccurrenceA`. Parameters can replace the entire value of an attribute, or only a part of it. They can thus be numbers, but also strings, or anything that is used as the value of an attribute in a CHESS ML
 
+![Parameters in a CHESS ML model](images/parameters.png "Parameters in a CHESS ML model")
 
+Values for parameters are given in a textual file, in the format
+```
+$Parameter1		Value1
+$Parameter2		Value2
+...
+```
 
+If parametric execution is selected, parameters in the model are directly replaced with values from the input file.
 
+A separate command is used to run the parametric analysis: **CHESS / Dependability / State-Based (With External Parameters)**. Note that a model that include parameters cannot be executed with the "normal" command anymore.
 
+When launching parametric analysis, a dialog appears allowing you to set the parameters file and set the results file where output should be saved. If the option _Save as default_ is checked, the file selected as input or output file is saved in [CHESS-SBA preferences](Plugin-Configuration#parametric-execution). 
 
+![CHESS-SBA Parametric Execution Dialog](images/parametric-dialog.png "CHESS-SBA Parametric Execution Dialog")
 
+Lastly, it is possible to instruct the tool to periodically run the analysis on the same model, each time fetching parameters values again from the input file. This allows the tool to read data from other processes/tools, as long as those are able to periodically write update parameter values on a text file.
+
+*** 
+
+Now that you know how to run the State-Based Analysis, you should understand [configuration parameters of the CHESS-SBA plugin](Plugin-Configuration) in order to fully take advantage of it.
 

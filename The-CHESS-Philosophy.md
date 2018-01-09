@@ -35,7 +35,7 @@ Currently, the following views are available in PolarSys CHESS. We highlight in 
   - Real-Time Analysis View
 - PSM View
 
-The purpose of each view will be detailed later when describing [the CHESS-SBA workflow](CHESS-SBA-Workflow.md).
+The purpose of each view is detailed later when describing [the CHESS-SBA modeling extensions](CHESS-SBA-Extensions).
 
 ***
 

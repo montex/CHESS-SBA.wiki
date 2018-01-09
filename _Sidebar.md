@@ -3,6 +3,7 @@
 1. [The CHESS Philosophy](The-CHESS-Philosophy)  
 1. [Modeling the Architecture](Modeling-the-Architecture)
 1. [CHESS-SBA Extensions](CHESS-SBA-Extensions)
+1. [Running the Analysis](Running-the-Analysis)
 
 - [Documents](Documents)
 ***

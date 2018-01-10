@@ -6,6 +6,7 @@
 1. [Running the Analysis](Running-the-Analysis)
 1. [Plugin Configuration](Plugin-Configuration)
 
+- [FAQ](Frequently-Asked-Questions-(FAQ))
 - [Documents](Documents)
 ***
 DEEM Server

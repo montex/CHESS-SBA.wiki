@@ -2,7 +2,7 @@
 > It is not needed, it is assumed that the unit of measurement is implicit, and should be the same across the model.
 
 **Can I use multilple «StateBasedAnalysis» stereotypes to evaluate multiple metrics?**
-> Yes, provided that all of them refer to the same `Package` their `platform` attribute.
+> Yes, provided that the `platform` attribute of all of them refer to the same `Package`.
 
 **How do I know if the result did not reach the specified confidence level?**
 > In case the specified confidence interval and level are not reached, the mark `(*)` is added next to the computed result.

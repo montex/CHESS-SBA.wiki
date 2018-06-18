@@ -25,7 +25,7 @@ Please note that the actual evaluation of the model can take some time, dependin
 
 Evaluation of the generated Stochastic Petri Nets model is performed with the DEEM Simulator. [DEEM](http://dcl.isti.cnr.it/DEEM) is a software package for model-based evaluation of Multiple Phased Systems (MPS), using analytical methods. The _DEEM Simulator_ is a discrete-event simulator for models using the DEEM format. 
 
-For several reasons, including licensing issues, we do not release the simulator together with the CHESS-SBA plugin. The CHESS-SBA plugin uses a client/server approach: it connects to a DEEM Simulator server, sends the DEEM model to be evaluated, and waits for results to be transmitted back by the simulator. Using thiss approach also improve portability, as the DEEM Simulator would run on the Linux platform only.
+For several reasons, including licensing issues, we do not release the simulator together with the CHESS-SBA plugin. The CHESS-SBA plugin uses a client/server approach: it connects to a DEEM Simulator server, sends the DEEM model to be evaluated, and waits for results to be transmitted back by the simulator. Using this approach also improves portability, as the DEEM Simulator would run on the Linux platform only.
 
 ![CHESS-SBA Plugin Architecture](images/plugin-architecture.png "CHESS-SBA Plugin Architecture")
 

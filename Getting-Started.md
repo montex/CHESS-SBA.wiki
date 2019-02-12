@@ -22,7 +22,7 @@ The generated SPN model is then analyzed using a specialized tool, and the resul
 
 # Installation
 
-The easiest way to install CHESS-SBA is to download the full PolarSys CHESS bundle.
+The easiest way for a **first installation** of CHESS-SBA is to download the full PolarSys CHESS bundle.
 Simply:
 - [download the latest version of the framework](https://www.polarsys.org/chess/download.html) for your platform;
 - unpack the archive in a folder of your choice;
@@ -31,6 +31,12 @@ Simply:
 Pease make sure that Java 7 or higher is available on your system.
 
 PolarSys CHESS can also be installed on top of an existing Eclipse installation, using the CHESS update site. Although this method is _not recommended_, instructions can be found [here](https://www.polarsys.org/chess/start.html).
+
+**Updates and bugfixes** for the CHESS-SBA plugin are released periodically here, typically much faster than the Polarsys CHESS official releases. You can install updates by adding the following update site to your Eclipse installation:
+
+`https://raw.githubusercontent.com/wiki/montex/CHESS-SBA/updatesite`
+
+Please note that the link above is not a proper website and only works as an Eclipse update site.
 
 ***
 

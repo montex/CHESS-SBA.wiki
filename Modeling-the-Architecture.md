@@ -48,13 +48,13 @@ In this example, we also set the `type` of the port to the corresponding interfa
 ![Specification of provided and required interfaces](images/sw-example-csd-provided-marte.png "Specification of provided and required interfaces")
 
 Following the specification of provided and required interfaces in the `Marte` tab, the tool _automatically_ creates the corresponding `Dependency` and `Realization` relations between the component type and the involved interfaces, as well as the operations that the component need to implement.
-Such relations can be dragged onto the Class Diagram to visualize them. 
+Such relations are created in the of the Model Explorer only, and must be dragged onto the Class Diagram to visualize them. 
 
 ![Component types and their dependencies](images/sw-example-ctypes-dependencies.png "Component types and their dependencies")
 
 ## Component Implementations
 
-The software elements that can be actually instantiated in the software architecture are _component implementations_. Component implementations need to be defined in a Class Diagram, still using the specific button in the CHESS palette. The button creates a UML `«Component»` with the `«ComponentImplementation»` stereotype. Each component implementation must reference its type, that is, it must have a `Dependency` relation with a `«ComponentType»`. Based on these relations, the operations that the component must implement are automatically derived.
+The software elements that can be actually instantiated in the software architecture are _component implementations_. Component implementations need to be defined in a Class Diagram, still using the specific button in the CHESS palette. The button creates a UML `«Component»` with the `«ComponentImplementation»` stereotype. Each component implementation must reference its type, that is, it must have a `Realization` relation with a `«ComponentType»`. Based on these relations, the operations that the component must implement are automatically derived.
 
 ![Component implementations](images/sw-example-cimpl.png "Component implementations")
 
@@ -69,7 +69,7 @@ For this purpose, a fictional UML `Component` (in our case _SwSystem_) is added 
 
 _Instances_ of the defined component implementations, modeled as UML `Part` elements, form its internal structure. The associated `Composite Structure Diagram` defines the
 how component instances are connected together.
-The same approach is used when defining the internal sturcture of a composite component implentation.
+The same approach is used when defining the internal structure of a composite component implementation.
 
 ![SwSystem internal structure](images/sw-example-swsystem-csd.png "SwSystem internal structure")
 

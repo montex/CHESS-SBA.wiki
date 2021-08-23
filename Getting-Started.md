@@ -22,9 +22,10 @@ The generated SPN model is then analyzed using a specialized tool, and the resul
 
 # Installation
 
-The easiest way for a **first installation** of CHESS-SBA is to download the full PolarSys CHESS bundle.
+The easiest way for a **first installation** of CHESS-SBA is to download the full PolarSys CHESS bundle. The plugin is known to work with **version 0.10.0** of the CHESS Framework; it has not been tested with more recent versions.
+
 Simply:
-- [download the latest version of the framework](https://www.polarsys.org/chess/download.html) for your platform;
+- [download the CHESS Framework](https://www.polarsys.org/chess/download.html) for your platform (be sure to download version 0.10.0);
 - unpack the archive in a folder of your choice;
 - run the `eclipse` ( or `eclipse.exe`) binary. 
 

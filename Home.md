@@ -9,7 +9,7 @@ This repository hosts the _"State-Based Analysis"_ plugin, **CHESS-SBA** for sho
 
 A [CHESS-SBA Training Video][1] was created during the CONCERTO project in June 2016. The PDF of the corresponding training slides [is available here][2]. However, the most up-to-date and complete information can be found in this wiki.
 
-[1]: http://3sei.com/concerto/2016%20CHESS%20UNIFI%20Dependability%20Analysis%20QA.f4v
+[1]: http://opengroup.cloud/concerto/2016%20CHESS%20UNIFI%20Dependability%20Analysis%20QA.f4v
 [2]: files/CHESS-SBA-Training.pdf
 
 ***

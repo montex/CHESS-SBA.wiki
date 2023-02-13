@@ -7,7 +7,7 @@
 1. [Plugin Configuration](Plugin-Configuration)
 
 - [FAQ](Frequently-Asked-Questions-(FAQ))
-- [Documents](Documents)
+- [Documents and Publications](Documents)
 ***
 DEEM Server
 `rclserver.dsi.unifi.it:5903`
